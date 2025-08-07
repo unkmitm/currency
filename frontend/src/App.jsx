@@ -26,7 +26,7 @@ function App() {
           <p className="text-red-500 text-center font-medium mb-4">{error}</p>
         )}
 
-        {data ? (
+        {data && data.bitcoin && data.ethereum ? (
           <ul className="space-y-4 text-lg text-gray-700">
             <li className="flex justify-between">
               <span>Bitcoin (BTC):</span>
@@ -34,12 +34,14 @@ function App() {
             </li>
             <li className="flex justify-between">
               <span>Ethereum (ETH):</span>
-              <span className="font-semibold">${data.eth.usd}</span>
+              <span className="font-semibold">${data.ethereum.usd}</span>
             </li>
           </ul>
         ) : (
           !error && (
-            <p className="text-center text-gray-500 font-medium">Loading...</p>
+            <p className="text-center text-gray-500 font-medium">
+              Loading prices...
+            </p>
           )
         )}
       </div>
